@@ -109,10 +109,8 @@
     var dados = presenteadosLocal();
     var desenhar = function () {
       var lista = PRESENTES.filter(function (p) { return filtroAtual === 'Todos' || p.categoria === filtroAtual; });
-      // Os já presenteados vão para o fim, na mesma ordem de preço
-      var livres = lista.filter(function (p) { return dados.indexOf(p.id) < 0; });
-      var dadosLista = lista.filter(function (p) { return dados.indexOf(p.id) >= 0; });
-      grade.innerHTML = livres.concat(dadosLista).map(function (p) {
+      // Os já presenteados ficam no mesmo lugar da lista, só ganham a etiqueta "Presenteado"
+      grade.innerHTML = lista.map(function (p) {
         var foi = dados.indexOf(p.id) >= 0;
         return '<article class="card presente' + (foi ? ' presenteado' : '') + '">' +
           '<div class="presente-img">' + imagem(p, 46) +
